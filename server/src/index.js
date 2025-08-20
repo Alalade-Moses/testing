@@ -8,7 +8,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 // Load environment variables
-dotenv.config();
+dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -69,12 +69,19 @@ const MONGODB_URI = process.env.MONGODB_URI || '';
 async function start() {
   try {
     if (!MONGODB_URI) {
+      mongoose.set('bufferCommands', false);
       // eslint-disable-next-line no-console
-      console.warn('Warning: MONGODB_URI is not set. Set it in your .env file.');
+      console.warn('Warning: MONGODB_URI is not set. Server will run without DB connection.');
     } else {
-      await mongoose.connect(MONGODB_URI);
-      // eslint-disable-next-line no-console
-      console.log('Connected to MongoDB');
+      try {
+        await mongoose.connect(MONGODB_URI);
+        // eslint-disable-next-line no-console
+        console.log('Connected to MongoDB');
+      } catch (dbErr) {
+        mongoose.set('bufferCommands', false);
+        // eslint-disable-next-line no-console
+        console.warn('Could not connect to MongoDB. Continuing without DB. Error:', dbErr.message);
+      }
     }
     app.listen(PORT, () => {
       // eslint-disable-next-line no-console

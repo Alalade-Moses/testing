@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <script defer src="/js/app.js"></script>
+  <script defer src="/js/cart.js"></script>
+  <script defer src="/js/checkout.js"></script>
+</head>
+<body>
+  <h1>Your Cart</h1>
+  <div id="cart-items"></div>
+  <div id="cart-summary"></div>
+  <h2>Checkout</h2>
+  <form id="checkout-form">
+    <input name="fullName" placeholder="Full name" required />
+    <input name="email" type="email" placeholder="Email" required />
+    <input name="phone" placeholder="Phone" required />
+    <input name="addressLine1" placeholder="Address line 1" required />
+    <input name="addressLine2" placeholder="Address line 2" />
+    <input name="city" placeholder="City" required />
+    <input name="state" placeholder="State" required />
+    <input name="country" placeholder="Country" value="Nigeria" required />
+    <input name="postalCode" placeholder="Postal code" />
+    <button type="submit">Pay with Paystack (NGN)</button>
+  </form>
+  <div id="checkout-status"></div>
+</body>
+</html>
+
