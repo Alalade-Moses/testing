@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h1>Student Dashboard</h1>
+        <button onclick="logout()">Logout</button>
+      </div>
+      <div class="row">
+        <div class="col card">
+          <h2>Scan QR Code</h2>
+          <video id="video" style="width:100%;max-width:420px;border-radius:8px;border:1px solid #1f2937"></video>
+          <p id="scanMsg" class="msg"></p>
+        </div>
+        <div class="col card">
+          <h2>Your Attendance</h2>
+          <div id="history"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/js/utils.js"></script>
+    <script src="https://unpkg.com/qr-scanner/qr-scanner.umd.min.js"></script>
+    <script src="/js/student.js"></script>
+  </body>
+  </html>
+
