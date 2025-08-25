@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Teacher Dashboard</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h1>Teacher Dashboard</h1>
+        <button onclick="logout()">Logout</button>
+      </div>
+      <div class="row">
+        <div class="col card">
+          <h2>Create Class</h2>
+          <form id="createClassForm">
+            <label>Name</label>
+            <input type="text" id="className" required />
+            <button type="submit">Create</button>
+          </form>
+        </div>
+        <div class="col card">
+          <h2>Add Student to Class</h2>
+          <form id="addStudentForm">
+            <label>Class</label>
+            <select id="classSelect"></select>
+            <label>Student Email</label>
+            <input type="email" id="studentEmail" required />
+            <button type="submit">Add</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Your Classes</h2>
+        <div id="classesList"></div>
+      </div>
+
+      <div class="card">
+        <h2>Active Session QR</h2>
+        <div id="qrArea">No active session</div>
+      </div>
+    </div>
+
+    <script src="/js/utils.js"></script>
+    <script src="/js/teacher.js"></script>
+  </body>
+  </html>
+
